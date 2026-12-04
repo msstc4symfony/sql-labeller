@@ -16,10 +16,7 @@ Symfony, no Doctrine.
 
 ## Installation
 
-The package is not on Packagist yet, so register its GitHub repository first:
-
 ```sh
-composer config repositories.msstc4symfony-sql-labeller vcs https://github.com/msstc4symfony/sql-labeller
 composer require msstc4symfony/sql-labeller
 ```
 
