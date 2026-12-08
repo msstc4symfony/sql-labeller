@@ -22,7 +22,6 @@
 - **`composer-ci.lock` в git**, как у остальных пакетов семейства: job `setup` CI ставит зависимости по нему. Локально
   `roave/security-advisories` конфликтует с PHP 8.4.17 — lock обновлять с `--ignore-platform-req=php`, работать через
   `composer-local.json`.
-- **Rector 2.9.3 не принят (2026-12-07 UTC).** Lock держит PHPStan 2.3.1 и Rector 2.7.0. В 2.9.3 `RenameClassRector`
-  сравнивает имена без учёта регистра (rector-src #9112), и правило доктриновского набора `SqlitePlatform → SQLitePlatform`
-  срабатывает на уже верном `SQLitePlatform` в `tests/Integration/DbalQueryBuilderTest.php`: удаляет `use`, а с полным
-  именем снова импортирует — dry-run не сходится. Обновить `phpstan/*` и `rector/rector`, когда Rector это исправит.
+- **Rector 2.9.3 пропущен (2026-12-07 UTC).** Его регистронезависимый `RenameClassRector` (rector-src #9112) применял
+  доктриновское `SqlitePlatform → SQLitePlatform` к уже верному `SQLitePlatform` в `tests/Integration/DbalQueryBuilderTest.php`
+  и dry-run не сходился. Исправлено в Rector 2.9.4 (#9184); lock обновлён 2026-12-08.
